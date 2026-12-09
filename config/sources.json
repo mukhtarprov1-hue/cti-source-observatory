@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "description": "Starter catalog of public CTI and vulnerability information endpoints. Review each endpoint and its access terms before enabling scheduled use.",
+  "sources": [
+    {
+      "id": "cisa-kev",
+      "name": "CISA Known Exploited Vulnerabilities Catalog",
+      "publisher": "Cybersecurity and Infrastructure Security Agency",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "allowed_hosts": ["www.cisa.gov"],
+      "enabled": true,
+      "timeout_seconds": 20,
+      "max_response_bytes": 1500000,
+      "stale_after_hours": 48,
+      "notes": "Official KEV catalog. KEV inclusion does not attribute an actor or prove exploitation against a particular target."
+    },
+    {
+      "id": "nvd-cve-api",
+      "name": "NVD CVE API 2.0",
+      "publisher": "National Institute of Standards and Technology",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+      "allowed_hosts": ["services.nvd.nist.gov"],
+      "enabled": true,
+      "timeout_seconds": 20,
+      "max_response_bytes": 1500000,
+      "stale_after_hours": 48,
+      "notes": "Official CVE API. A base endpoint health probe is not a full CVE synchronization and may be subject to rate limits."
+    },
+    {
+      "id": "microsoft-threat-intelligence",
+      "name": "Microsoft Security Threat Intelligence Feed",
+      "publisher": "Microsoft Security",
+      "url": "https://www.microsoft.com/en-us/security/blog/topic/threat-intelligence/feed/",
+      "allowed_hosts": ["www.microsoft.com"],
+      "enabled": true,
+      "timeout_seconds": 20,
+      "max_response_bytes": 1500000,
+      "stale_after_hours": 168,
+      "notes": "Public publisher feed. Its availability does not independently verify claims in individual articles."
+    },
+    {
+      "id": "unit42-research",
+      "name": "Unit 42 Research Feed",
+      "publisher": "Palo Alto Networks Unit 42",
+      "url": "https://unit42.paloaltonetworks.com/feed/",
+      "allowed_hosts": ["unit42.paloaltonetworks.com"],
+      "enabled": true,
+      "timeout_seconds": 20,
+      "max_response_bytes": 1500000,
+      "stale_after_hours": 168,
+      "notes": "Public research feed. Publisher assessments remain attributed to the publisher."
+    },
+    {
+      "id": "cis-advisories",
+      "name": "CIS / MS-ISAC Advisories Feed",
+      "publisher": "Center for Internet Security",
+      "url": "https://www.cisecurity.org/feed/advisories",
+      "allowed_hosts": ["www.cisecurity.org"],
+      "enabled": true,
+      "timeout_seconds": 20,
+      "max_response_bytes": 1500000,
+      "stale_after_hours": 168,
+      "notes": "Only public feed metadata is probed. Membership-only content is out of scope."
+    },
+    {
+      "id": "cisco-talos-research",
+      "name": "Cisco Talos Research Feed",
+      "publisher": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/rss/",
+      "allowed_hosts": ["blog.talosintelligence.com"],
+      "enabled": true,
+      "timeout_seconds": 20,
+      "max_response_bytes": 1500000,
+      "stale_after_hours": 168,
+      "notes": "Public research feed. Campaign and actor assessments remain attributed to the publisher."
+    }
+  ]
+}

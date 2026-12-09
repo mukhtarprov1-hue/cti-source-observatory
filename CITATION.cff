@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software in research, please cite the software and identify the exact version or commit used."
+title: "CTI Source Observatory"
+authors:
+  - family-names: Alawady
+    given-names: Mukhtar
+abstract: "An open-source tool for measuring operational availability, latency, and provenance-related metadata of configured public cyber threat intelligence sources. It does not score publisher truthfulness or research quality."
+license: MIT
+version: 0.1.0

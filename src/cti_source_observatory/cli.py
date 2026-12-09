@@ -6,7 +6,6 @@ import argparse
 import json
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from pathlib import Path
 
 from .config import ConfigError, load_sources
 from .db import connect, initialize, list_observations, save_observation, sync_sources

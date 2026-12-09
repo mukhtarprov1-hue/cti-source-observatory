@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import pathlib
 import sqlite3
-from pathlib import Path
 
 from .models import Observation, SourceDefinition
 
@@ -39,8 +39,8 @@ CREATE INDEX IF NOT EXISTS idx_observations_source_time
 """
 
 
-def connect(db_path: str | Path) -> sqlite3.Connection:
-    path = Path(db_path)
+def connect(db_path: str | pathlib.Path) -> sqlite3.Connection:
+    path = pathlib.Path(db_path)
     path.parent.mkdir(parents=True, exist_ok=True)
     connection = sqlite3.connect(path)
     connection.row_factory = sqlite3.Row
@@ -48,12 +48,12 @@ def connect(db_path: str | Path) -> sqlite3.Connection:
     return connection
 
 
-def initialize(db_path: str | Path) -> None:
+def initialize(db_path: str | pathlib.Path) -> None:
     with connect(db_path) as connection:
         connection.executescript(_SCHEMA)
 
 
-def sync_sources(db_path: str | Path, sources: list[SourceDefinition]) -> None:
+def sync_sources(db_path: str | pathlib.Path, sources: list[SourceDefinition]) -> None:
     with connect(db_path) as connection:
         connection.executemany(
             """INSERT INTO sources(source_id, name, publisher, url, enabled)
@@ -69,7 +69,7 @@ def sync_sources(db_path: str | Path, sources: list[SourceDefinition]) -> None:
         )
 
 
-def save_observation(db_path: str | Path, observation: Observation) -> None:
+def save_observation(db_path: str | pathlib.Path, observation: Observation) -> None:
     with connect(db_path) as connection:
         connection.execute(
             """INSERT INTO observations(
@@ -94,7 +94,7 @@ def save_observation(db_path: str | Path, observation: Observation) -> None:
         )
 
 
-def list_observations(db_path: str | Path, source_id: str | None = None) -> list[dict]:
+def list_observations(db_path: str | pathlib.Path, source_id: str | None = None) -> list[dict]:
     query = """SELECT source_id, checked_at, outcome, http_status, elapsed_ms,
                       content_type, response_bytes, response_sha256, last_modified,
                       etag, final_url, error_code

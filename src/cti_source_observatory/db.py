@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-import pathlib
+import os
 import sqlite3
 
 from .models import Observation, SourceDefinition
@@ -39,21 +39,21 @@ CREATE INDEX IF NOT EXISTS idx_observations_source_time
 """
 
 
-def connect(db_path: str | pathlib.Path) -> sqlite3.Connection:
-    path = pathlib.Path(db_path)
-    path.parent.mkdir(parents=True, exist_ok=True)
+def connect(db_path: str | os.PathLike[str]) -> sqlite3.Connection:
+    path = os.fspath(db_path)
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     connection = sqlite3.connect(path)
     connection.row_factory = sqlite3.Row
     connection.execute("PRAGMA foreign_keys = ON")
     return connection
 
 
-def initialize(db_path: str | pathlib.Path) -> None:
+def initialize(db_path: str | os.PathLike[str]) -> None:
     with connect(db_path) as connection:
         connection.executescript(_SCHEMA)
 
 
-def sync_sources(db_path: str | pathlib.Path, sources: list[SourceDefinition]) -> None:
+def sync_sources(db_path: str | os.PathLike[str], sources: list[SourceDefinition]) -> None:
     with connect(db_path) as connection:
         connection.executemany(
             """INSERT INTO sources(source_id, name, publisher, url, enabled)
@@ -69,7 +69,7 @@ def sync_sources(db_path: str | pathlib.Path, sources: list[SourceDefinition]) -
         )
 
 
-def save_observation(db_path: str | pathlib.Path, observation: Observation) -> None:
+def save_observation(db_path: str | os.PathLike[str], observation: Observation) -> None:
     with connect(db_path) as connection:
         connection.execute(
             """INSERT INTO observations(
@@ -94,7 +94,9 @@ def save_observation(db_path: str | pathlib.Path, observation: Observation) -> N
         )
 
 
-def list_observations(db_path: str | pathlib.Path, source_id: str | None = None) -> list[dict]:
+def list_observations(
+    db_path: str | os.PathLike[str], source_id: str | None = None
+) -> list[dict]:
     query = """SELECT source_id, checked_at, outcome, http_status, elapsed_ms,
                       content_type, response_bytes, response_sha256, last_modified,
                       etag, final_url, error_code

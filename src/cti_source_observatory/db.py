@@ -7,7 +7,6 @@ import sqlite3
 
 from .models import Observation, SourceDefinition
 
-
 _SCHEMA = """
 PRAGMA foreign_keys = ON;
 CREATE TABLE IF NOT EXISTS sources (

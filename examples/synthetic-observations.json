@@ -1,0 +1,8 @@
+{
+  "notice": "SYNTHETIC EXAMPLE DATA ONLY — NOT LIVE MEASUREMENTS",
+  "observations": [
+    {"source_id": "example-a", "checked_at": "2026-12-01T00:00:00Z", "outcome": "ok", "elapsed_ms": 120, "response_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+    {"source_id": "example-a", "checked_at": "2026-12-01T06:00:00Z", "outcome": "ok", "elapsed_ms": 135, "response_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"},
+    {"source_id": "example-a", "checked_at": "2026-12-01T12:00:00Z", "outcome": "http_error", "elapsed_ms": 80, "response_sha256": null}
+  ]
+}

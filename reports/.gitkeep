@@ -1,0 +1,2 @@
+This directory is reserved for locally generated measurement reports.
+Generated reports are ignored by Git by default to avoid publishing unreviewed snapshots.
